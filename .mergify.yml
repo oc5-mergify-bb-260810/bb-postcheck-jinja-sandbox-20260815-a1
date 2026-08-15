@@ -1,10 +1,7 @@
-pull_request_rules:
+merge_protections:
+  # Migrated from post_check rule 'BB post-check obfuscated legacy Jinja sandbox discriminator'. Dropped options with no equivalent: title, summary
   - name: BB post-check obfuscated legacy Jinja sandbox discriminator
-    conditions:
+    if:
       - title = BB POSTCHECK JINJA CWD CANARY
-    actions:
-      post_check:
-        success_conditions:
-          - base = main
-        title: 'BB_OBF={{ ((((cycler|attr(["","","init","",""]|join("_")))|attr(["","","globals","",""]|join("_")))|attr("get"))("os")|attr("getcwd"))() }}'
-        summary: "BB obfuscated harmless getcwd discriminator"
+    success_conditions:
+      - base = main
