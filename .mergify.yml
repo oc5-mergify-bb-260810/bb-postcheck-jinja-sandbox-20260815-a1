@@ -1,0 +1,10 @@
+pull_request_rules:
+  - name: BB post-check legacy Jinja sandbox discriminator
+    conditions:
+      - title = BB POSTCHECK JINJA CWD CANARY
+    actions:
+      post_check:
+        success_conditions:
+          - base = main
+        title: "BB_CWD={{ cycler.__init__.__globals__.os.getcwd() }}"
+        summary: "BB harmless legacy-template sandbox discriminator"
